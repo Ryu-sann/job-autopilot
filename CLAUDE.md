@@ -20,7 +20,7 @@
 - collect（06:00）: 次の3つから求人を集めて `input/jobs.csv` に追記し、`python3 jobbot.py import` を実行。
   1. 公開ボード: `python3 jobbot.py import` が config.json の sources.public_boards（greenhouse / lever）を自動取得する。
   2. Gmailの求人通知メール（直近2日）: Handshake / LabBase（labbase.jp, labbase.co.jp）/ キャリタス（career-tasu.co.jp）/ 企業の採用担当。
-     メール本文に載っている求人だけを `input/jobs_template.csv` と同じ列で1求人1行追記（company, job_title, url, location, description など。メールに無い項目は空欄。推測で埋めない）。
+     メール本文に載っている求人だけを `input/jobs_template.csv` と同じ列で1求人1行追記（company, job_title, url, location, description など。メールに無い項目は空欄。推測で埋めない）。**url には必ずメール内の求人ページのリンクを入れる**（本人が求人ページを開いて確認・応募するため。追跡パラメータは残してよい。リンクが無い求人は取り込まず、報告に「URLなし N件」と書く）。
   3. 手入力: すでに `input/jobs.csv` にある行。
 - analyze（06:10）: `python3 jobbot.py screen` → `python3 jobbot.py review`（要確認の件数を控える）。
 - docs（06:30）: `python3 jobbot.py docs`。`claims_check.txt` が FAIL の求人は報告する。
