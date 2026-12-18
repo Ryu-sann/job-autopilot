@@ -12,7 +12,14 @@ from .scoring import FLAG_LABELS, FLAG_QUESTIONS, decide_status, evaluate
 
 def import_jobs(conn, cfg, log, records) -> dict:
     res = {"added": 0, "skipped": 0}
+    from .normalize import normalize_url
     for rec in records:
+        if rec.pop("skip_if_seen", False):  # 公開ボード等: 取得済みの求人は静かに飛ばす
+            nu = normalize_url(rec.get("url") or "")
+            if conn.execute("SELECT 1 FROM jobs WHERE (normalized_url!='' AND normalized_url=?) OR (company=? AND job_id=? AND job_id!='')",
+                            (nu, rec.get("company", ""), rec.get("job_id", ""))).fetchone():
+                res["skipped"] += 1
+                continue
         try:
             insert_job(conn, cfg, rec)
             res["added"] += 1

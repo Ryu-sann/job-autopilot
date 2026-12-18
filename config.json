@@ -79,7 +79,9 @@
   ],
 
   "sources": {
-    "manual_csv": { "enabled": true, "path": "input/jobs.csv" }
+    "manual_csv": { "enabled": true, "path": "input/jobs.csv" },
+    "public_boards": { "enabled": true, "greenhouse": [], "lever": [], "max_per_run": 200,
+      "_note": "取得したい会社の board 名を入れる（例 greenhouse: [\"examplecorp\"]）。公開JSONのみ使用。" }
   },
 
   "llm": {
