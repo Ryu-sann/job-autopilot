@@ -1,0 +1,89 @@
+{
+  "_README": "設定ファイルです。数字や true/false だけ変更してください。変更後は必ず保存。",
+
+  "test_mode": false,
+  "_test_mode_note": "true の間は外部サイトへ一切応募しません（このシステムは元々自動送信機能を持ちません）。テスト用DBと本番用DBは別ファイルです。",
+
+  "daily_application_limit": 20,
+  "timezone": "America/New_York",
+
+  "paths": {
+    "db_test": "data/jobs_test.db",
+    "db_live": "data/jobs.db",
+    "profile": "data/profile.json",
+    "jobs_input_csv": "input/jobs.csv",
+    "exports_dir": "data/exports",
+    "applications_dir": "data/applications",
+    "logs_dir": "data/logs"
+  },
+
+  "thresholds": {
+    "candidate": 75,
+    "review": 50
+  },
+
+  "weights": {
+    "education": 25,
+    "language": 25,
+    "skills": 20,
+    "experience": 15,
+    "location": 10,
+    "career": 5
+  },
+
+  "candidate": {
+    "availability_date": "2028-01-01",
+    "start_date_tolerance_days": 31,
+    "max_required_years": 2,
+    "location_flexible": true,
+    "remote_ok": true
+  },
+
+  "scoring": {
+    "credit_user_stated_skills": true,
+    "_credit_note": "Python/Excel は履歴書に記載がないため、点数計算には加点するが、応募書類には使わない（下の documents 設定参照）"
+  },
+
+  "documents": {
+    "allow_unverified_skills": false,
+    "_note": "false = 履歴書に書かれていないスキル(Python/Excel等)を応募書類に書かない。履歴書に追記したら true にできる。"
+  },
+
+  "priority_titles": [
+    "Data Analyst",
+    "Business Intelligence Analyst",
+    "Japanese Bilingual Coordinator",
+    "International Operations Associate",
+    "Technical Support Specialist",
+    "Laboratory Technician",
+    "Research Technician",
+    "Quality Assurance Analyst",
+    "Market Research Analyst"
+  ],
+
+  "related_title_keywords": [
+    "analyst", "technician", "coordinator", "research", "laboratory", "lab",
+    "data", "operations", "support", "quality", "assistant", "bilingual",
+    "japanese", "associate", "specialist", "scientist"
+  ],
+
+  "non_us_markers": [
+    "japan", "tokyo", "osaka", "kyoto", "china", "beijing", "shanghai", "shenzhen",
+    "taiwan", "taipei", "hong kong", "india", "united kingdom", "london", "canada",
+    "toronto", "vancouver", "germany", "berlin", "singapore", "philippines",
+    "korea", "seoul", "australia", "sydney", "europe", "emea", "apac"
+  ],
+
+  "required_certifications": [
+    "cpa", "rn", "cfa", "pmp", "pe license", "cdl", "series 7", "bar admission", "licensed"
+  ],
+
+  "sources": {
+    "manual_csv": { "enabled": true, "path": "input/jobs.csv" }
+  },
+
+  "llm": {
+    "enabled": false,
+    "_note": "MVPはルールベースで動作。将来LLMを使う場合は .env に ANTHROPIC_API_KEY を設定。"
+  }
+}

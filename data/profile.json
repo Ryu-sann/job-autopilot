@@ -1,0 +1,178 @@
+{
+  "_source": "Ryunosuke_Tago_Master_Resume.docx（一次情報）。ここに無い事実は応募書類に使いません。",
+
+  "name": "Ryunosuke Tago",
+  "email": "ryutago9@gmail.com",
+  "phone": "+1 585 230 4459",
+  "location": "Geneseo, NY",
+  "linkedin": "linkedin.com/in/ryunosuke-tago-03a470353",
+
+  "education": [
+    {
+      "school": "State University of New York College at Geneseo",
+      "location": "Geneseo, NY",
+      "degree": "Bachelor of Arts in Physics, Minor in Mathematics",
+      "expected_graduation": "December 2027",
+      "availability": "January 2028",
+      "coursework": "Analytical Physics I–IV, Optics and Modern Physics Lab, Mathematical Methods in Physics, Programming in Physics, Calculus I–III, Linear Algebra, Differential Equations; Fall 2026 coursework: Quantum Mechanics I, Intermediate Laboratory, Intermediate Electricity and Magnetism I."
+    },
+    {
+      "school": "CLARK Memorial International High School",
+      "location": "Osaka, Japan",
+      "degree": "Abroad Overseas Course",
+      "dates": "Graduated Mar 2023",
+      "note": "GPA: 4.0"
+    },
+    {
+      "school": "Osaka Chinese School",
+      "location": "Osaka, Japan",
+      "dates": "Graduated March 2020",
+      "note": "Chinese and Japanese instruction"
+    },
+    {
+      "school": "Sacred Heart School – Ateneo de Cebu",
+      "location": "Cebu, Philippines",
+      "dates": "2013–2014",
+      "note": "English and Filipino instruction"
+    },
+    {
+      "school": "Zhuhai Peking University Primary School",
+      "location": "Zhuhai, China",
+      "dates": "2010–2012",
+      "note": "Chinese instruction"
+    }
+  ],
+
+  "languages": [
+    { "language": "Japanese", "level": "native" },
+    { "language": "English", "level": "advanced academic proficiency" },
+    { "language": "Mandarin Chinese", "level": "near-native proficiency" }
+  ],
+
+  "skills_on_resume": {
+    "Laboratory": "Experimental data collection, basic quantitative analysis, research planning, documentation, laboratory safety.",
+    "Languages": "Japanese (native), English (advanced academic proficiency), Mandarin Chinese (near-native proficiency)."
+  },
+
+  "skills_stated_by_user_not_on_resume": ["Python", "Excel", "basic data analysis"],
+  "_skills_note": "上の3つは本人の申告ですが、マスター履歴書には記載がありません。履歴書に追記して確認できるまで応募書類には書きません（config.json の documents.allow_unverified_skills）。",
+
+  "work_authorization": {
+    "stated_on_resume": false,
+    "user_plan": "Plans to use OPT after graduation (user-stated; not on resume). Employment authorization is NOT currently confirmed — always a human answer."
+  },
+
+  "experience": [
+    {
+      "id": "lab",
+      "section": "Research and Laboratory Experience",
+      "title": "Intermediate Laboratory",
+      "org": "SUNY Geneseo",
+      "dates": "Fall 2026",
+      "bullets": [
+        "Laboratory projects: Lab 1 – Electron Deflection; Lab 2 – Microwave Tunneling; Lab 3 – Compton Scattering; Lab F – Laser Tunneling.",
+        "Developed research ideas and carried them out through experimental laboratory work.",
+        "Collected experimental data, performed basic quantitative analysis, and documented procedures and results.",
+        "Followed structured laboratory procedures and safety protocols."
+      ]
+    },
+    {
+      "id": "dining",
+      "section": "Work Experience",
+      "title": "Letchworth Dining Hall",
+      "org": "Geneseo, NY",
+      "dates": "Feb 2025 – May 2025",
+      "bullets": [
+        "Washed dishes, managed kitchenware, assisted with food service, and maintained a clean, welcoming environment.",
+        "Worked with team members in a fast-paced setting to uphold health and safety standards."
+      ]
+    },
+    {
+      "id": "debate",
+      "section": "Leadership and Campus Involvement",
+      "title": "English Debate Club President",
+      "org": "CLARK Memorial International High School",
+      "dates": "3 years",
+      "bullets": []
+    },
+    {
+      "id": "ambassador",
+      "section": "Leadership and Campus Involvement",
+      "title": "Student Ambassador Program",
+      "org": "SUNY Geneseo",
+      "dates": "Planned for 2027",
+      "bullets": [],
+      "resume_only": true,
+      "_note": "予定であり実績ではないので、応募文では経験として扱わない"
+    },
+    {
+      "id": "pes",
+      "section": "Leadership and Campus Involvement",
+      "title": "Phi Eta Sigma",
+      "org": "SUNY Geneseo",
+      "dates": "Jan 2024 – Present",
+      "bullets": [
+        "Participate in community service initiatives and networking events as a member of the academic honor society."
+      ]
+    },
+    {
+      "id": "colloquium",
+      "section": "Leadership and Campus Involvement",
+      "title": "Physics Colloquium",
+      "org": "SUNY Geneseo",
+      "dates": "Sep 2023 – Present",
+      "bullets": [
+        "Attend seminars on experimental and applied physics research and laboratory methods."
+      ]
+    },
+    {
+      "id": "pal",
+      "section": "Volunteer Experience",
+      "title": "People Active Life (PAL)",
+      "org": "Osaka, Japan",
+      "dates": "2016–2023",
+      "bullets": [
+        "Mentored children through activities supporting independence and built relationships with children and families.",
+        "Helped organize events and programs focused on resilience and personal growth."
+      ]
+    }
+  ],
+
+  "evidence_blocks": [
+    {
+      "id": "lab",
+      "tags": ["lab", "data", "documentation", "safety", "research"],
+      "sentence": "In my Intermediate Laboratory course at SUNY Geneseo (Fall 2026), I developed research ideas and carried them out through experimental laboratory work, including projects on Electron Deflection, Microwave Tunneling, Compton Scattering, and Laser Tunneling. I collected experimental data, performed basic quantitative analysis, and documented procedures and results."
+    },
+    {
+      "id": "safety",
+      "tags": ["safety", "documentation", "quality", "lab"],
+      "sentence": "I followed structured laboratory procedures and safety protocols throughout this work."
+    },
+    {
+      "id": "math",
+      "tags": ["data", "quant", "math"],
+      "sentence": "My coursework includes Mathematical Methods in Physics, Programming in Physics, Linear Algebra, and Differential Equations."
+    },
+    {
+      "id": "language",
+      "tags": ["language", "intl", "bilingual"],
+      "sentence": "I am a native Japanese speaker with advanced academic proficiency in English and near-native proficiency in Mandarin Chinese, and I have attended schools in Japan, China, the Philippines, and the United States."
+    },
+    {
+      "id": "team",
+      "tags": ["ops", "teamwork", "service", "support", "quality"],
+      "sentence": "At Letchworth Dining Hall (February to May 2025), I worked with team members in a fast-paced setting to uphold health and safety standards."
+    },
+    {
+      "id": "debate",
+      "tags": ["leadership", "communication", "intl", "language"],
+      "sentence": "I served as President of the English Debate Club at CLARK Memorial International High School for three years."
+    },
+    {
+      "id": "pal",
+      "tags": ["mentoring", "community", "intl", "support", "ops"],
+      "sentence": "From 2016 to 2023, I volunteered with People Active Life (PAL) in Osaka, Japan, where I mentored children and helped organize events and programs."
+    }
+  ]
+}
