@@ -19,7 +19,7 @@
 ## ステージ別
 - collect（05:00開始）: **目標は新規100件/日**（config.json の daily_scan_target）。次の順で集め、100件に届いたら止める。
   1. 公開ボード・公開API: `python3 jobbot.py import` が config.json の sources.public_boards（Greenhouse/Lever）と sources.open_apis（The Muse / Remotive）を自動取得する。接続が拒否されたらログの「取得失敗」を控えて先へ進む（回避しない）。
-  2. Gmailの求人通知メール（直近2日で未取り込みのもの）: Handshake / LabBase（labbase.jp, labbase.co.jp）/ キャリタス（career-tasu.co.jp）/ 企業の採用担当。
+  2. Gmailの求人通知メール（直近2日で未取り込みのもの）: Handshake / LabBase（labbase.jp, labbase.co.jp）/ キャリタス（career-tasu.co.jp）/ LinkedIn（jobalerts-noreply@linkedin.com など linkedin.com の求人通知）/ Indeed / Glassdoor / ZipRecruiter / Wellfound / Idealist の求人アラート / 企業の採用担当。1通に複数求人が載っている場合は求人ごとに1行にする。
      メール本文に載っている求人だけを `input/jobs_template.csv` と同じ列で1求人1行追記（メールに無い項目は空欄。推測で埋めない）。**url には必ずメール内の求人ページのリンクを入れる**（追跡パラメータは残してよい。リンクが無い求人は取り込まず、報告に「URLなし N件」と書く）。
   3. WebSearch で不足分を補う: 優先職種（config.json の priority_titles）の entry level / new grad / internship / OPT可 の米国求人を検索し、**検索結果に出る応募ページのURL・会社名・職種・場所・スニペットだけ**を CSV に追記する。LinkedIn / Indeed / Glassdoor などは規約上ページ本文を取得しない（検索結果の表示内容のみ）。ログイン・CAPTCHAが要るページは開かない。
   4. 手入力: すでに `input/jobs.csv` にある行。
