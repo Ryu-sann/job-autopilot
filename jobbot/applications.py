@@ -43,7 +43,9 @@ def queue_ready(conn, cfg, log, max_n: int = None, ids: List[int] = None) -> Dic
             out["left_ready"] += 1
             continue
         reason = None
-        if job["docs_check"] != "PASS":
+        if not (job["url"] or "").strip():
+            reason = "求人URLがない（本人が応募ページを開けない）"
+        elif job["docs_check"] != "PASS":
             reason = "応募書類が未生成または検査未通過（docs を実行）"
         else:
             conflict = applied_conflict(conn, job)

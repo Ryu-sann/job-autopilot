@@ -39,6 +39,8 @@ class Base(unittest.TestCase):
         self.cfg = C.load_config()
         self.cfg["_root"] = str(self.tmp)
         self.cfg["test_mode"] = True
+        self.cfg["thresholds"] = {"candidate": 75, "review": 50}   # 厳格モードを基準に検証
+        self.cfg["auto_accept_flags"] = []
         shutil.copy(ROOT / "data" / "profile.json", self.tmp / "profile.json")
         self.cfg["paths"] = dict(self.cfg["paths"], profile="profile.json", db_test="t.db",
                                  exports_dir="exports", applications_dir="apps", logs_dir="logs")
@@ -299,6 +301,31 @@ class TestDocuments(Base):
         pipeline.screen_one(self.conn, self.cfg, LOG, i)
         with self.assertRaises(ValueError):
             documents.generate_for_job(self.conn, self.cfg, LOG, i)
+
+
+
+class TestVolumeMode(Base):
+    def test_auto_accept_flags_do_not_block_but_questions_stay(self):
+        self.cfg["auto_accept_flags"] = ["start_date_missing", "work_auth_unknown", "graduation_unclear", "score_mid"]
+        self.cfg["thresholds"] = {"candidate": 60, "review": 50}
+        rec = dict(GOOD_JD, start_date="", work_authorization="", job_id="V1", url="https://ex.com/v1")
+        rid = db.insert_job(self.conn, self.cfg, rec)
+        st = pipeline.screen_one(self.conn, self.cfg, logging.getLogger("t"), rid)
+        job = db.get_job(self.conn, rid)
+        self.assertEqual(st, "READY")
+        self.assertIn("Work authorization", job["eligibility_questions"])
+
+    def test_hard_fail_still_rejected_in_volume_mode(self):
+        self.cfg["auto_accept_flags"] = ["start_date_missing", "work_auth_unknown", "graduation_unclear", "score_mid"]
+        rec = dict(GOOD_JD, requirements="US citizenship required. Security clearance required.", job_id="V2", url="https://ex.com/v2")
+        rid = db.insert_job(self.conn, self.cfg, rec)
+        self.assertEqual(pipeline.screen_one(self.conn, self.cfg, logging.getLogger("t"), rid), "REJECTED")
+
+    def test_job_without_url_is_not_queued(self):
+        rid = db.insert_job(self.conn, self.cfg, dict(GOOD_JD, job_id="V3", url=""))
+        db.update_job(self.conn, self.cfg, rid, status="READY", docs_check="PASS", score=90)
+        r = applications.queue_ready(self.conn, self.cfg, logging.getLogger("t"))
+        self.assertEqual(r["queued"], [])
 
 
 if __name__ == "__main__":

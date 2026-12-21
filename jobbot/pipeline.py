@@ -77,7 +77,7 @@ def screen_one(conn, cfg, log, row_id: int) -> str:
         conn, cfg, row_id, status=status, score=result["score"],
         score_breakdown=json.dumps(result["breakdown"]), match_reason=result["match_reason"],
         hard_fail_reasons=json.dumps(result["hard_fails"]), review_flags=json.dumps(unresolved),
-        eligibility_questions=_questions_text(job, unresolved), notes=notes,
+        eligibility_questions=_questions_text(job, [f for f in flags if f not in cleared]), notes=notes,
         duplicate_of=(dup["row"]["id"] if dup and dup["kind"] == "possible" else None),
     )
     if status == "READY" and not has_event(conn, row_id, "candidate"):

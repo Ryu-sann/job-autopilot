@@ -405,8 +405,9 @@ def decide_status(result: Dict, cfg: dict, cleared: List[str]) -> Tuple[str, Lis
         return "REJECTED", []
     if result["score"] < th["review"]:
         return "REJECTED", []
-    flags = [f for f in result["flags"] if f not in cleared]
-    if result["score"] < th["candidate"] and "score_mid" not in cleared:
+    auto = set(cfg.get("auto_accept_flags", []))  # 人間が応募フォームで最終確認する前提で、ブロックしない項目
+    flags = [f for f in result["flags"] if f not in cleared and f not in auto]
+    if result["score"] < th["candidate"] and "score_mid" not in cleared and "score_mid" not in auto:
         flags.append("score_mid")
     if flags:
         return "NEEDS_REVIEW", flags

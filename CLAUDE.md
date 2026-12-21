@@ -17,11 +17,13 @@
 （変更が無ければ commit は不要。push に失敗したら内容を報告して止まる。）
 
 ## ステージ別
-- collect（06:00）: 次の3つから求人を集めて `input/jobs.csv` に追記し、`python3 jobbot.py import` を実行。
-  1. 公開ボード: `python3 jobbot.py import` が config.json の sources.public_boards（greenhouse / lever）を自動取得する。
-  2. Gmailの求人通知メール（直近2日）: Handshake / LabBase（labbase.jp, labbase.co.jp）/ キャリタス（career-tasu.co.jp）/ 企業の採用担当。
-     メール本文に載っている求人だけを `input/jobs_template.csv` と同じ列で1求人1行追記（company, job_title, url, location, description など。メールに無い項目は空欄。推測で埋めない）。**url には必ずメール内の求人ページのリンクを入れる**（本人が求人ページを開いて確認・応募するため。追跡パラメータは残してよい。リンクが無い求人は取り込まず、報告に「URLなし N件」と書く）。
-  3. 手入力: すでに `input/jobs.csv` にある行。
+- collect（05:00開始）: **目標は新規100件/日**（config.json の daily_scan_target）。次の順で集め、100件に届いたら止める。
+  1. 公開ボード・公開API: `python3 jobbot.py import` が config.json の sources.public_boards（Greenhouse/Lever）と sources.open_apis（The Muse / Remotive）を自動取得する。接続が拒否されたらログの「取得失敗」を控えて先へ進む（回避しない）。
+  2. Gmailの求人通知メール（直近2日で未取り込みのもの）: Handshake / LabBase（labbase.jp, labbase.co.jp）/ キャリタス（career-tasu.co.jp）/ 企業の採用担当。
+     メール本文に載っている求人だけを `input/jobs_template.csv` と同じ列で1求人1行追記（メールに無い項目は空欄。推測で埋めない）。**url には必ずメール内の求人ページのリンクを入れる**（追跡パラメータは残してよい。リンクが無い求人は取り込まず、報告に「URLなし N件」と書く）。
+  3. WebSearch で不足分を補う: 優先職種（config.json の priority_titles）の entry level / new grad / internship / OPT可 の米国求人を検索し、**検索結果に出る応募ページのURL・会社名・職種・場所・スニペットだけ**を CSV に追記する。LinkedIn / Indeed / Glassdoor などは規約上ページ本文を取得しない（検索結果の表示内容のみ）。ログイン・CAPTCHAが要るページは開かない。
+  4. 手入力: すでに `input/jobs.csv` にある行。
+  追記後に `python3 jobbot.py import`。報告には 取り込み件数（ソース別）と取得失敗を書く。
 - analyze（06:10）: `python3 jobbot.py screen` → `python3 jobbot.py review`（要確認の件数を控える）。
 - docs（06:30）: `python3 jobbot.py docs`。`claims_check.txt` が FAIL の求人は報告する。
 - queue（07:00）: `python3 jobbot.py queue`（上限20件/日）→ `python3 jobbot.py export`。各QUEUED求人の `form_answers.md` が揃っているか確認し、足りなければ `docs --force ID` で作り直す。送信はしない。
@@ -30,3 +32,9 @@
   - 面接案内・日程調整 → SUBMITTED の求人と一致すれば `advance ID interview`。メールへの返信はしない。
   - 不採用・追加質問・期限付きの依頼 → 報告のみ。
 - report（21:00）: `python3 jobbot.py stats` と `python3 jobbot.py review` の結果から、応募数・失敗数・面接数・結果不明・翌日の確認事項（要確認件数、書類FAIL、未回答の期限）を日本語でまとめ、SendUserMessage で送る。
+
+## 量優先モード（2026-12-20〜）
+- 1日: 新規100件を取り込み、最大20件を応募待ちに入れる。READY の下限は50点（config.json の auto_accept_flags 参照）。
+- ブロックしない（人間が応募フォームで答える）: 開始日不明、就労資格の記載なし、卒業条件不明、点数50〜74。これらは eligibility_questions / form_answers に残る。
+- 引き続きブロック: ハード不適合（市民権・クリアランス・修士必須・Senior等）、スポンサー不可の明記、米国外勤務、重複の疑い、結果不明。
+- URLのない求人は応募待ちに入れない。

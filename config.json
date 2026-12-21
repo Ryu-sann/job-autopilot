@@ -1,12 +1,9 @@
 {
   "_README": "設定ファイルです。数字や true/false だけ変更してください。変更後は必ず保存。",
-
   "test_mode": false,
   "_test_mode_note": "true の間は外部サイトへ一切応募しません（このシステムは元々自動送信機能を持ちません）。テスト用DBと本番用DBは別ファイルです。",
-
   "daily_application_limit": 20,
   "timezone": "America/New_York",
-
   "paths": {
     "db_test": "data/jobs_test.db",
     "db_live": "data/jobs.db",
@@ -16,12 +13,10 @@
     "applications_dir": "data/applications",
     "logs_dir": "data/logs"
   },
-
   "thresholds": {
-    "candidate": 75,
+    "candidate": 60,
     "review": 50
   },
-
   "weights": {
     "education": 25,
     "language": 25,
@@ -30,7 +25,6 @@
     "location": 10,
     "career": 5
   },
-
   "candidate": {
     "availability_date": "2028-01-01",
     "start_date_tolerance_days": 31,
@@ -38,17 +32,14 @@
     "location_flexible": true,
     "remote_ok": true
   },
-
   "scoring": {
     "credit_user_stated_skills": true,
     "_credit_note": "Python/Excel は履歴書に記載がないため、点数計算には加点するが、応募書類には使わない（下の documents 設定参照）"
   },
-
   "documents": {
     "allow_unverified_skills": false,
     "_note": "false = 履歴書に書かれていないスキル(Python/Excel等)を応募書類に書かない。履歴書に追記したら true にできる。"
   },
-
   "priority_titles": [
     "Data Analyst",
     "Business Intelligence Analyst",
@@ -60,32 +51,101 @@
     "Quality Assurance Analyst",
     "Market Research Analyst"
   ],
-
   "related_title_keywords": [
-    "analyst", "technician", "coordinator", "research", "laboratory", "lab",
-    "data", "operations", "support", "quality", "assistant", "bilingual",
-    "japanese", "associate", "specialist", "scientist"
+    "analyst",
+    "technician",
+    "coordinator",
+    "research",
+    "laboratory",
+    "lab",
+    "data",
+    "operations",
+    "support",
+    "quality",
+    "assistant",
+    "bilingual",
+    "japanese",
+    "associate",
+    "specialist",
+    "scientist"
   ],
-
   "non_us_markers": [
-    "japan", "tokyo", "osaka", "kyoto", "china", "beijing", "shanghai", "shenzhen",
-    "taiwan", "taipei", "hong kong", "india", "united kingdom", "london", "canada",
-    "toronto", "vancouver", "germany", "berlin", "singapore", "philippines",
-    "korea", "seoul", "australia", "sydney", "europe", "emea", "apac"
+    "japan",
+    "tokyo",
+    "osaka",
+    "kyoto",
+    "china",
+    "beijing",
+    "shanghai",
+    "shenzhen",
+    "taiwan",
+    "taipei",
+    "hong kong",
+    "india",
+    "united kingdom",
+    "london",
+    "canada",
+    "toronto",
+    "vancouver",
+    "germany",
+    "berlin",
+    "singapore",
+    "philippines",
+    "korea",
+    "seoul",
+    "australia",
+    "sydney",
+    "europe",
+    "emea",
+    "apac"
   ],
-
   "required_certifications": [
-    "cpa", "rn", "cfa", "pmp", "pe license", "cdl", "series 7", "bar admission", "licensed"
+    "cpa",
+    "rn",
+    "cfa",
+    "pmp",
+    "pe license",
+    "cdl",
+    "series 7",
+    "bar admission",
+    "licensed"
   ],
-
   "sources": {
-    "manual_csv": { "enabled": true, "path": "input/jobs.csv" },
-    "public_boards": { "enabled": true, "greenhouse": [], "lever": [], "max_per_run": 200,
-      "_note": "取得したい会社の board 名を入れる（例 greenhouse: [\"examplecorp\"]）。公開JSONのみ使用。" }
+    "manual_csv": {
+      "enabled": true,
+      "path": "input/jobs.csv"
+    },
+    "public_boards": {
+      "enabled": true,
+      "greenhouse": [],
+      "lever": [],
+      "max_per_run": 100,
+      "_note": "取得したい会社の board 名を入れる（例 greenhouse: [\"examplecorp\"]）。公開JSONのみ使用。"
+    },
+    "open_apis": {
+      "enabled": true,
+      "themuse_pages": 5,
+      "remotive_categories": [
+        "data",
+        "software-dev",
+        "qa",
+        "customer-support",
+        "all-others"
+      ],
+      "max_per_run": 100,
+      "_note": "The Muse / Remotive の公開API（キー不要）。ドメインの許可が必要。"
+    }
   },
-
   "llm": {
     "enabled": false,
     "_note": "MVPはルールベースで動作。将来LLMを使う場合は .env に ANTHROPIC_API_KEY を設定。"
-  }
+  },
+  "auto_accept_flags": [
+    "start_date_missing",
+    "work_auth_unknown",
+    "graduation_unclear",
+    "score_mid"
+  ],
+  "_auto_accept_note": "量優先: これらは応募を止めない（eligibility_questions と form_answers には残り、人間が応募フォームで答える）。ハード不適合・米国外・スポンサー不可・重複はこれまで通りブロック。",
+  "daily_scan_target": 100
 }
